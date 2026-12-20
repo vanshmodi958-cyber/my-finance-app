@@ -1,0 +1,95 @@
+:root {
+  --bg-main: #0B0F14;
+  --bg-secondary: #141B24;
+  --bg-card: #1C2633;
+  --accent: #00D4FF;
+  --accent-2: #00BFA6;
+  --text-main: #E8EDF2;
+  --text-muted: #8B98A7;
+  --border: #2a3647;
+}
+
+:root[data-theme="light"] {
+  --bg-main: #F4F7FA;
+  --bg-secondary: #E9EEF3;
+  --bg-card: #FFFFFF;
+  --accent: #0099BF;
+  --accent-2: #00A08A;
+  --text-main: #0B0F14;
+  --text-muted: #5A6878;
+  --border: #CBD5E0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 16px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-main);
+}
+
+.page { max-width: 480px; margin: 0 auto; }
+
+.top { margin: 8px 0 20px; }
+.back { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+.top h1 { margin-top: 8px; font-size: 1.6rem; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card h2 { font-size: 1.1rem; margin-bottom: 16px; }
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text-main);
+  background: var(--bg-secondary);
+}
+input:disabled { opacity: 0.6; cursor: not-allowed; }
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2);
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: var(--bg-main);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { box-shadow: 0 0 18px rgba(0, 212, 255, 0.45); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+button.danger {
+  background: transparent;
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+}
+button.danger:hover { background: rgba(255, 107, 107, 0.1); box-shadow: none; }
+
+.note { min-height: 1.2em; margin-top: 12px; font-size: 0.9rem; text-align: center; color: var(--text-muted); }
+.note.error { color: #ff6b6b; }
+.note.success { color: var(--accent-2); }
