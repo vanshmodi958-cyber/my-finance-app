@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Settings</title>
   <link rel="stylesheet" href="../css/settings.css" />
+  <script src="../js/theme.js"></script>
 </head>
 <body>
   <main class="page">
@@ -56,6 +57,16 @@
       <h2>Account</h2>
       <button type="button" id="logout-btn" class="danger">Log out</button>
     </section>
+    <!-- Appearance -->
+<section class="card">
+  <h2>Appearance</h2>
+  <label for="theme">Theme</label>
+  <select id="theme">
+    <option value="dark">Dark</option>
+    <option value="light">Light</option>
+    <option value="system">Same as device</option>
+  </select>
+</section>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

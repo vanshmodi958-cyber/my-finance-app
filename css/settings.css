@@ -6,8 +6,19 @@
   --accent-2: #00BFA6;
   --text-main: #E8EDF2;
   --text-muted: #8B98A7;
+  --border: #2a3647;
 }
 
+:root[data-theme="light"] {
+  --bg-main: #F4F7FA;
+  --bg-secondary: #E9EEF3;
+  --bg-card: #FFFFFF;
+  --accent: #0099BF;
+  --accent-2: #00A08A;
+  --text-main: #0B0F14;
+  --text-muted: #5A6878;
+  --border: #CBD5E0;
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -45,7 +56,7 @@ input, select {
   width: 100%;
   padding: 12px;
   margin-bottom: 16px;
-  border: 1px solid #2a3647;
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 1rem;
   color: var(--text-main);

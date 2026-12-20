@@ -65,5 +65,8 @@ passwordForm.addEventListener("submit", async (e) => {
 
 // 4. Log out.
 logoutBtn.addEventListener("click", logout);
-
+// 5. Theme picker
+const themeSelect = document.getElementById("theme");
+themeSelect.value = getSavedTheme();
+themeSelect.addEventListener("change", () => saveTheme(themeSelect.value));
 loadSettings();

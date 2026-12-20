@@ -7,13 +7,25 @@
    Saare colors yahan ek jagah hain.
    Color badalna ho to sirf yahan badlo. */
 :root {
-  --bg-main: #0B0F14;       /* Midnight Black - main background */
-  --bg-secondary: #141B24;  /* Deep Slate - navbar, footer */
-  --bg-card: #1C2633;       /* Charcoal Blue - cards / panels */
-  --accent: #00D4FF;        /* Electric Cyan - primary accent */
-  --accent-2: #00BFA6;      /* Soft Teal - secondary accent */
-  --text-main: #E8EDF2;     /* Off White - main text */
-  --text-muted: #8B98A7;    /* Muted Grey - secondary text */
+  --bg-main: #0B0F14;
+  --bg-secondary: #141B24;
+  --bg-card: #1C2633;
+  --accent: #00D4FF;
+  --accent-2: #00BFA6;
+  --text-main: #E8EDF2;
+  --text-muted: #8B98A7;
+  --border: #2a3647;
+}
+
+:root[data-theme="light"] {
+  --bg-main: #F4F7FA;
+  --bg-secondary: #E9EEF3;
+  --bg-card: #FFFFFF;
+  --accent: #0099BF;
+  --accent-2: #00A08A;
+  --text-main: #0B0F14;
+  --text-muted: #5A6878;
+  --border: #CBD5E0;
 }
 
 /* ---------- BASIC RESET ---------- */
