@@ -12,7 +12,7 @@
   --accent-2: #00BFA6;      /* Soft Teal - secondary accent */
   --text-main: #E8EDF2;     /* Off White - main text */
   --text-muted: #8B98A7;    /* Muted Grey - secondary text */
-  --danger: #FF6B6B;        /* Soft Red - error aur delete ke liye */
+  --danger: #FF6B6B;        /* Soft Red - error and delete */
 }
 
 /* ---------- BASIC RESET ---------- */
@@ -23,6 +23,10 @@
 }
 
 /* ---------- WHOLE PAGE ---------- */
+html {
+  background-color: var(--bg-main); /* white flash kabhi nahi aayega */
+}
+
 body {
   background: radial-gradient(circle at 50% -10%, rgba(0, 212, 255, 0.14), transparent 55%),
               var(--bg-main);
@@ -70,6 +74,7 @@ body {
   color: var(--text-muted);
   border: 1px solid transparent;
   border-radius: 12px;
+  text-decoration: none;   /* link hone ke bawajood underline nahi */
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -179,10 +184,8 @@ body {
   min-width: 0; /* lamba text ho to layout na toote */
 }
 
-expense-category {
-  height: 60px;          /* change this number to make it taller or shorter */
-  padding: 16px 14px;
-  font-size: 1.05rem;
+.expense-category {
+  font-weight: 600;
 }
 
 .expense-note {
@@ -227,6 +230,14 @@ input:focus,
 select:focus {
   outline: none;
   border-color: var(--accent);
+}
+
+/* Taller Category box (Add Expense tab).
+   Height ka number badal ke chhota/bada kar sakte ho. */
+#expense-category {
+  height: 60px;
+  padding: 16px 14px;
+  font-size: 1.05rem;
 }
 
 .hint {
