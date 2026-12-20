@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <!-- Ye line page ko phone screen ke hisaab se fit karti hai -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Finance App</title>
 
-  <!-- CSS aur JS files ke links (../ ka matlab "ek folder upar jao") -->
   <link rel="stylesheet" href="../css/style.css" />
+
+  <!-- Ab sirf EK JavaScript file hai -->
   <script src="../js/app.js" defer></script>
 </head>
 <body>
@@ -16,8 +16,7 @@
   <header class="navbar">
     <h1 class="logo">My Finance App</h1>
 
-    <!-- Settings button (gear icon). Abhi ye kuch nahi karta.
-         Baad me isse settings screen khulegi, jisme Logout hoga. -->
+    <!-- Settings button (abhi kuch nahi karta, baad me Logout isme aayega) -->
     <button id="settings-btn" class="icon-btn" aria-label="Settings">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="2"
@@ -28,22 +27,114 @@
     </button>
   </header>
 
-  <!-- MAIN: page ka main content -->
+  <!-- MAIN: yahan tabs ka content aata hai. Ek time pe sirf ek tab dikhta hai. -->
   <main class="container">
 
-    <!-- Welcome card -->
-    <section class="card welcome-card">
-      <p class="greeting">Welcome back</p>
-      <h2 id="welcome-message">Welcome!</h2>
-      <p class="subtext">Apna paisa track karo, simple aur clear.</p>
+    <!-- ========== TAB 1: HOME ========== -->
+    <section id="tab-home" class="tab-panel active">
+
+      <div class="card welcome-card">
+        <p class="greeting">Welcome back</p>
+        <h2 id="welcome-message">Welcome!</h2>
+        <p class="subtext">Apna paisa track karo, simple aur clear.</p>
+      </div>
+
+      <div class="card summary-card">
+        <p class="subtext">Total spent</p>
+        <p class="total-amount">&#8377;<span id="total-spent">0</span></p>
+      </div>
+
+      <h3 class="section-title">Recent expenses</h3>
+      <ul id="expense-list" class="expense-list"></ul>
+      <p id="empty-msg" class="subtext" hidden>Abhi koi expense nahi hai.</p>
+
+    </section>
+
+    <!-- ========== TAB 2: ADD EXPENSE ========== -->
+    <section id="tab-add" class="tab-panel">
+      <div class="card">
+        <h2 class="form-title">Add Expense</h2>
+
+        <form id="expense-form">
+
+          <label for="expense-amount">Amount (&#8377;)</label>
+          <input type="number" id="expense-amount" placeholder="e.g. 250"
+                 min="1" step="0.01" required />
+
+          <label for="expense-category">Category</label>
+          <!-- Options JavaScript se bharte hain -->
+          <select id="expense-category" required></select>
+          <p class="hint">Nayi category chahiye? Neeche <strong>Categories</strong> tab me jodo.</p>
+
+          <label for="expense-note">Note (optional)</label>
+          <input type="text" id="expense-note" placeholder="e.g. Lunch with friends"
+                 maxlength="60" />
+
+          <label for="expense-date">Date</label>
+          <input type="date" id="expense-date" required />
+
+          <button type="submit" class="btn-primary">Add Expense</button>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== TAB 3: CATEGORIES ========== -->
+    <section id="tab-categories" class="tab-panel">
+
+      <div class="card">
+        <h2 class="form-title">Categories</h2>
+        <p class="subtext">Apni nayi category yahan jodo. Wo Add Expense me dikhegi.</p>
+
+        <div class="new-category">
+          <input type="text" id="new-category" placeholder="Nayi category (e.g. Gym)"
+                 maxlength="20" />
+          <button type="button" id="add-category-btn" class="btn">+ Add</button>
+        </div>
+        <p id="category-msg" class="category-msg" hidden></p>
+      </div>
+
+      <h3 class="section-title">Your categories</h3>
+      <ul id="category-list" class="category-list"></ul>
+
     </section>
 
   </main>
 
-  <!-- FOOTER: neeche wali bar -->
-  <footer class="footer">
-    <p>&copy; 2026 My Finance App</p>
-  </footer>
+  <!-- BOTTOM TAB BAR (phone app jaisa) -->
+  <nav class="bottom-nav">
+
+    <button class="nav-btn active" data-tab="tab-home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Home</span>
+    </button>
+
+    <button class="nav-btn" data-tab="tab-add">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      <span>Add Expense</span>
+    </button>
+
+    <button class="nav-btn" data-tab="tab-categories">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+      </svg>
+      <span>Categories</span>
+    </button>
+
+  </nav>
 
 </body>
 </html>
